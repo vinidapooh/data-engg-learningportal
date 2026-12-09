@@ -1,35 +1,35 @@
 # Data Engineering Academy
 
-A GitHub-ready static learning application for Dimensional Modelling, Analytics Engineering and Data Engineering.
+A GitHub Pages-compatible static learning platform for Dimensional Modelling, DuckDB, dbt, Analytics Engineering and Data Engineering.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or package installation is required.
+Open `index.html` in a modern browser. No build step, package installation, or server is required.
 
-## Features in this MVP
+## Features
 
-- Three learning tracks with modules and starter lessons.
-- Lesson pages with explanations, takeaways and practical exercises.
-- Cross-lesson concept backlinks and a concept library.
-- Lesson completion tracking, notes, recent activity and project milestones.
-- Search across lesson titles, summaries and concepts.
+- Five learning tracks, each with Curriculum, Learning Map and Progress tabs.
+- Existing lessons, concept backlinks, glossary, search, flagship project and project milestones.
+- Lesson completion, notes, recent activity and progress export.
 - Progress stored in browser `localStorage`.
-- Export progress to a JSON backup file.
-- Responsive layout for desktop and mobile.
+- Responsive desktop and mobile navigation.
+
+The DuckDB and dbt tracks are present as curriculum placeholders until their ordered module lists are supplied. Existing track content remains available.
 
 ## Publish with GitHub Pages
 
-1. Create a new GitHub repository, for example `data-engineering-academy`.
-2. Upload `index.html` and `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select `main` and `/ (root)`, then Save.
-6. GitHub Pages will publish the site at `https://YOUR-USERNAME.github.io/data-engineering-academy/`.
+1. Push the repository contents to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select `main` and `/ (root)`, then Save.
+5. GitHub Pages publishes the root `index.html` and its static JavaScript files.
 
 ## Progress and data
 
-This version saves progress in the browser where the site is opened. It does not yet sync across browsers or devices and does not use user accounts or a server database. Use **Export progress** on the Progress page to back up completion and notes. A later version can add cloud sync/authentication if required.
+Progress remains in the browser where the site is opened. It does not sync across browsers or devices and does not use user accounts or a server database. Use **Export progress** on the Progress page to back up completion and notes.
 
 ## Content model
 
-Lesson content and concept relationships are currently authored in the JavaScript data structures in `index.html`. Concept backlinks use stable lesson IDs. This makes it straightforward to move the curriculum into JSON/Markdown files or a content-management workflow as the course grows.
+Curriculum data is kept separately from UI code in `data/curriculum.js`; `app.js` renders the site and `index.html` provides the static shell and styles. Tracks, modules, lessons and concepts have stable IDs. Existing lesson IDs and the `dea-progress` local-storage key are retained to preserve saved completion, notes and activity.
+
+Add supplied ordered module lists to the corresponding track entries in `data/curriculum.js`. Do not add lesson content until it is provided.
